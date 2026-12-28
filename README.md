@@ -8,7 +8,7 @@ An advanced settings editor for Dead by Daylight on Windows.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-c4141f)](LICENSE)
 
-**[Download the latest version](../../releases/latest)**
+**[Installer](../../releases/latest/download/DbD-Settings-Changer-Setup.exe)** · **[Portable zip](../../releases/latest/download/DbD-Settings-Changer-Portable.zip)** · [All releases](../../releases)
 
 <img src="screenshots/graphics.png" width="900" alt="Graphics page">
 
@@ -29,14 +29,18 @@ It works with the Steam, Epic Games Store and Microsoft Store versions.
 
 ## How to use
 
-1. Download `DbD-Settings-Changer.exe` from [Releases](../../releases/latest). There is nothing to install: .NET is included.
+1. Download one of the two files. Neither needs .NET to be installed.
+   - **Installer:** adds the app to the Start menu and needs no administrator rights.
+   - **Portable zip:** unpack it anywhere and run the exe.
 2. Launch Dead by Daylight at least once so that its config files exist, then close it.
 3. Open the app, change what you like and press **Apply** (or <kbd>Ctrl</kbd>+<kbd>S</kbd>).
 
 Nothing is written until you press **Apply**. Click **Unsaved changes** to see exactly which values will change. The first time it finds your game, the app makes a backup you can return to on the **Backups** page.
 
 > [!NOTE]
-> The exe is not code-signed, so Windows SmartScreen may warn you the first time. Each release comes with a SHA-256 checksum.
+> The files are not code-signed, so Windows SmartScreen may warn you the first time. GitHub lists a SHA-256 for each file on the release page.
+
+Your backups are kept in `%LOCALAPPDATA%\DbD Settings Changer`, also after you uninstall the app.
 
 ## Good to know
 
@@ -70,9 +74,11 @@ dotnet test
 | `src/DbdSettings.App` | The Avalonia app. Texts live in `Assets/Lang`, one JSON file per language. |
 | `tests/DbdSettings.Tests` | Tests for the core and for the real window, run without a screen |
 | `tools/DbdSettings.Screenshots` | Renders the pictures above: `dotnet run --project tools/DbdSettings.Screenshots -- screenshots` |
-| `tools/smoke` | Tries the finished exe on a real Windows desktop in CI |
+| `tools/smoke` | Tries the finished exe and the installer on a real Windows desktop in CI |
+| `tools/package.sh` | Builds the installer and the portable zip on Windows. Needs [Inno Setup](https://jrsoftware.org/isinfo.php) 6.7 or later. |
+| `installer` | The installer's script, its Uzbek texts and its pictures, drawn by `tools/render-installer-images.js` |
 
-**Releasing:** raise `<Version>` in `Directory.Build.props` and merge to `main`. The release workflow runs the tests, builds the exe, tags the commit and publishes the release. The app compares its version with the latest release at startup.
+**Releasing:** raise `<Version>` in `Directory.Build.props` and merge to `main`. The release workflow runs the tests, builds the installer and the portable zip, tags the commit and publishes the release. The app compares its version with the latest release at startup.
 
 ## Authors
 

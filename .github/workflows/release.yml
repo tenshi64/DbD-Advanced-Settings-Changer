@@ -1,0 +1,64 @@
+name: Release
+
+# Publishes a release whenever main carries a version that has not been released yet.
+# To release: raise <Version> in Directory.Build.props and push or merge to main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+env:
+  AVALONIA_TELEMETRY_OPTOUT: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - run: dotnet test DbdSettingsChanger.slnx -c Release
+
+      - name: Compare the version with published releases
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(dotnet msbuild src/DbdSettings.App -getProperty:Version | tr -d '\r')
+          tags=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if grep -qxF "v$version" <<< "$tags"; then
+            echo "v$version is already released, nothing to publish."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build the exe
+        if: steps.version.outputs.new == 'true'
+        run: |
+          dotnet publish src/DbdSettings.App -p:PublishProfile=win-x64 -o artifacts \
+            -p:RepositoryUrl="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          cd artifacts
+          mv "DbD Settings Changer.exe" DbD-Settings-Changer.exe
+          sha256sum DbD-Settings-Changer.exe > DbD-Settings-Changer.exe.sha256
+
+      - name: Publish the release
+        if: steps.version.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes \
+            artifacts/DbD-Settings-Changer.exe artifacts/DbD-Settings-Changer.exe.sha256

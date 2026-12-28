@@ -1,0 +1,184 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:DbdSettings.App.ViewModels"
+        xmlns:s="using:DbdSettings.App.Services"
+        xmlns:core="using:DbdSettings.Core"
+        x:Class="DbdSettings.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="DbD Settings Changer"
+        Icon="avares://DbD Settings Changer/Assets/app.ico"
+        Width="1160" Height="780" MinWidth="980" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="44"
+        WindowDecorations="BorderOnly"
+        Background="{StaticResource Void}">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="Ctrl+S" Command="{Binding ApplyCommand}" />
+    <KeyBinding Gesture="Escape" Command="{Binding DismissDialogCommand}" />
+  </Window.KeyBindings>
+
+  <Panel>
+    <!-- Fog -->
+    <Border IsHitTestVisible="False">
+      <Border.Background>
+        <RadialGradientBrush Center="78%,0%" GradientOrigin="78%,0%" RadiusX="75%" RadiusY="85%">
+          <GradientStop Offset="0" Color="#6B5A0D14" />
+          <GradientStop Offset="0.5" Color="#33300A10" />
+          <GradientStop Offset="1" Color="#000B0A0C" />
+        </RadialGradientBrush>
+      </Border.Background>
+    </Border>
+    <Border IsHitTestVisible="False">
+      <Border.Background>
+        <RadialGradientBrush Center="35%,110%" GradientOrigin="35%,110%" RadiusX="70%" RadiusY="50%">
+          <GradientStop Offset="0" Color="#38586070" />
+          <GradientStop Offset="1" Color="#000B0A0C" />
+        </RadialGradientBrush>
+      </Border.Background>
+    </Border>
+
+    <Grid RowDefinitions="44,*">
+      <!-- Title bar. The roles let Windows handle dragging, double-click, snap layouts and the system menu. -->
+      <Border Background="#99080709" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1"
+              WindowDecorationProperties.ElementRole="TitleBar">
+        <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto">
+          <Image Source="avares://DbD Settings Changer/Assets/logo.png" Width="28" Height="28" Margin="14,0,10,0"
+                 IsHitTestVisible="False" RenderOptions.BitmapInterpolationMode="HighQuality" />
+          <TextBlock Grid.Column="1" Classes="heading" FontSize="16" Text="DbD Settings Changer" VerticalAlignment="Center" IsHitTestVisible="False" />
+          <TextBlock Grid.Column="2" Classes="muted" FontSize="12" Text="{Binding Version}" Margin="10,2,0,0" VerticalAlignment="Center" IsHitTestVisible="False" />
+          <StackPanel Grid.Column="4" Orientation="Horizontal">
+            <Button x:Name="MinimizeButton" Classes="caption" WindowDecorationProperties.ElementRole="MinimizeButton" AutomationProperties.Name="Minimize">
+              <Path Classes="icon" Data="{StaticResource Icon.minimize}" />
+            </Button>
+            <Button x:Name="MaximizeButton" Classes="caption" WindowDecorationProperties.ElementRole="MaximizeButton" AutomationProperties.Name="Maximize">
+              <Path x:Name="MaximizeIcon" Classes="icon" Data="{StaticResource Icon.maximize}" />
+            </Button>
+            <Button x:Name="CloseButton" Classes="caption close" WindowDecorationProperties.ElementRole="CloseButton" AutomationProperties.Name="Close">
+              <Path Classes="icon" Data="{StaticResource Icon.close}" />
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Grid Grid.Row="1" ColumnDefinitions="236,*" IsEnabled="{Binding !HasDialog}">
+        <!-- Sidebar -->
+        <Border Background="#66080709" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Bottom" Margin="18,12,18,18" Spacing="6">
+              <TextBlock Classes="muted" FontSize="12" Text="{Binding T[game_version]}" IsVisible="{Binding HasInstall}" />
+              <ComboBox ItemsSource="{Binding Installs}" SelectedItem="{Binding SelectedInstall}" IsVisible="{Binding HasInstall}"
+                        HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding T[game_version]}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate DataType="core:GameInstall"><TextBlock Text="{Binding Name}" /></DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <TextBlock Classes="muted" FontSize="12" Text="{Binding T[app_language]}" Margin="0,6,0,0" />
+              <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}"
+                        HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding T[app_language]}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate DataType="s:Language"><TextBlock Text="{Binding Name}" /></DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+            <ListBox Classes="nav" Margin="0,14,0,0" ItemsSource="{Binding Pages}" SelectedItem="{Binding SelectedPage}">
+              <ListBox.ItemTemplate>
+                <DataTemplate DataType="vm:PageViewModel">
+                  <Grid ColumnDefinitions="42,*" ColumnSpacing="12" Height="42">
+                    <Border Classes="diamond" />
+                    <Path Classes="icon" Data="{Binding Icon}" RenderTransform="scale(0.78)" />
+                    <TextBlock Grid.Column="1" Text="{Binding Title}" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+        </Border>
+
+        <!-- Page -->
+        <DockPanel Grid.Column="1">
+          <Border DockPanel.Dock="Top" Background="#CC8E1019" Padding="28,8" IsVisible="{Binding HasUpdate}">
+            <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8">
+              <TextBlock Text="{Binding T[update_available]}" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="{Binding UpdateVersion}" Foreground="White" VerticalAlignment="Center" />
+              <Button Grid.Column="3" Classes="action" Content="{Binding T[download]}" Command="{Binding OpenUpdateCommand}" />
+            </Grid>
+          </Border>
+
+          <Border DockPanel.Dock="Bottom" Background="#F2121014" BorderBrush="{StaticResource Blood}" BorderThickness="0,2,0,0"
+                  Padding="28,12" IsVisible="{Binding HasChanges}">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+              <Button Classes="action" Background="Transparent" Padding="12,8">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <Border Background="{StaticResource Blood}" CornerRadius="9" MinWidth="18" Height="18" Padding="5,0">
+                    <TextBlock Text="{Binding Changes.Count}" Foreground="White" FontSize="11.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  </Border>
+                  <TextBlock Text="{Binding T[changes]}" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button.Flyout>
+                  <Flyout Placement="TopEdgeAlignedLeft">
+                    <ScrollViewer MaxHeight="340">
+                      <ItemsControl ItemsSource="{Binding Changes}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate DataType="core:IniChange">
+                            <Grid ColumnDefinitions="260,90,20,90" Margin="0,3">
+                              <TextBlock Text="{Binding Key}" Foreground="{StaticResource Bone}" TextTrimming="CharacterEllipsis" />
+                              <TextBlock Grid.Column="1" Text="{Binding OldValue, TargetNullValue='–'}" Foreground="{StaticResource Ash}" TextTrimming="CharacterEllipsis" />
+                              <TextBlock Grid.Column="2" Text="→" Foreground="{StaticResource Ash}" />
+                              <TextBlock Grid.Column="3" Text="{Binding NewValue, TargetNullValue='–'}" Foreground="#FF6B72" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </ScrollViewer>
+                  </Flyout>
+                </Button.Flyout>
+              </Button>
+              <Button Grid.Column="2" Classes="action" Content="{Binding T[discard]}" Command="{Binding DiscardCommand}" />
+              <Button Grid.Column="3" Classes="action primary" Content="{Binding T[apply]}" Command="{Binding ApplyCommand}" ToolTip.Tip="Ctrl+S" />
+            </Grid>
+          </Border>
+
+          <Panel>
+            <ScrollViewer IsVisible="{Binding HasInstall}">
+              <StackPanel Margin="28,22,28,28" Spacing="16" MaxWidth="980">
+                <TextBlock Classes="title" Text="{Binding SelectedPage.Title, FallbackValue=''}" />
+                <Border Classes="card" BorderBrush="{StaticResource Blood}" IsVisible="{Binding IsConfigEmpty}">
+                  <TextBlock Text="{Binding T[empty_config]}" TextWrapping="Wrap" Foreground="{StaticResource Bone}" />
+                </Border>
+                <ContentControl Content="{Binding SelectedPage}" />
+              </StackPanel>
+            </ScrollViewer>
+            <StackPanel IsVisible="{Binding HasNoInstall}" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14" MaxWidth="440">
+              <Image Source="avares://DbD Settings Changer/Assets/logo.png" Width="120" Height="120" RenderOptions.BitmapInterpolationMode="HighQuality" />
+              <TextBlock Classes="title" FontSize="26" Text="{Binding T[not_found_title]}" TextAlignment="Center" TextWrapping="Wrap" />
+              <TextBlock Classes="muted" FontSize="14" Text="{Binding T[not_found]}" TextAlignment="Center" />
+              <Button Classes="action primary" Content="{Binding T[retry]}" Command="{Binding DetectCommand}" HorizontalAlignment="Center" />
+            </StackPanel>
+            <Border IsVisible="{Binding JustSaved}" Background="#F21D3A22" BorderBrush="#4E9A3B" BorderThickness="1" CornerRadius="3"
+                    Padding="18,10" Margin="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" IsHitTestVisible="False">
+              <TextBlock Text="{Binding T[saved]}" Foreground="White" FontWeight="SemiBold" />
+            </Border>
+          </Panel>
+        </DockPanel>
+      </Grid>
+
+      <!-- Dialog -->
+      <Border Grid.Row="1" Background="#CC060507" IsVisible="{Binding HasDialog}">
+        <Border Background="{StaticResource PanelSolid}" BorderBrush="{StaticResource BloodDark}" BorderThickness="1" CornerRadius="4"
+                Width="460" Padding="28" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <StackPanel Spacing="12" DataContext="{Binding Dialog}" x:DataType="vm:DialogViewModel">
+            <TextBlock Classes="heading" FontSize="22" Text="{Binding Title, FallbackValue=''}" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" FontSize="14" Text="{Binding Message, FallbackValue=''}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,10,0,0">
+              <Button Classes="action" Content="{Binding Dismiss, FallbackValue=''}"
+                      Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).DismissDialogCommand}" />
+              <Button Classes="action primary" Content="{Binding Confirm, FallbackValue=''}" IsVisible="{Binding Confirm, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}"
+                      Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ConfirmDialogCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Border>
+    </Grid>
+  </Panel>
+</Window>

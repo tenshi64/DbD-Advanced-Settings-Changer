@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+env:
+  AVALONIA_TELEMETRY_OPTOUT: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test DbdSettingsChanger.slnx -c Release
+      - name: Build the exe
+        run: dotnet publish src/DbdSettings.App -p:PublishProfile=win-x64 -o artifacts
+      - name: Try the exe on this Windows desktop
+        shell: pwsh
+        run: ./tools/smoke/smoke-test.ps1 -Exe "artifacts/DbD Settings Changer.exe" -Output smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-test-pictures
+          path: smoke/*.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DbD-Settings-Changer-preview
+          path: artifacts/*.exe

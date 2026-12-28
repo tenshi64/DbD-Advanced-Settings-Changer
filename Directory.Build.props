@@ -1,0 +1,18 @@
+<Project>
+  <!-- Bump Version and push to main: the release workflow builds, tags and publishes it. -->
+  <PropertyGroup>
+    <Version>5.0.0</Version>
+    <Authors>tenshi;hexjasur</Authors>
+    <Copyright>© tenshi and contributors</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- The in-app update check reads this. CI overrides it with the repository it runs in. -->
+    <RepositoryUrl Condition="'$(RepositoryUrl)' == ''">https://github.com/hexjasur/DbD-Advanced-Settings-Changer</RepositoryUrl>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DbdSettings.App.ViewModels"
+             x:Class="DbdSettings.App.Views.PresetsPageView"
+             x:DataType="vm:PresetsPage">
+  <UserControl.Styles>
+    <Style Selector="Button.preset">
+      <Setter Property="Background" Value="{StaticResource Panel}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="3" />
+      <Setter Property="Padding" Value="22,38,22,22" />
+      <Setter Property="Margin" Value="0,0,12,0" />
+      <Setter Property="MinHeight" Value="320" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.preset:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#CC231C22" />
+      <Setter Property="BorderBrush" Value="#66EFE6D5" />
+    </Style>
+    <Style Selector="Button.preset.selected">
+      <Setter Property="Background" Value="#99400A10" />
+      <Setter Property="BorderBrush" Value="{StaticResource Blood}" />
+    </Style>
+    <Style Selector="Button.preset.selected:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#99400A10" />
+      <Setter Property="BorderBrush" Value="{StaticResource Blood}" />
+    </Style>
+    <Style Selector="Button.preset.selected Border.diamond">
+      <Setter Property="Background" Value="#A3111B" />
+      <Setter Property="BorderBrush" Value="#FF8A8F" />
+    </Style>
+  </UserControl.Styles>
+  <ItemsControl ItemsSource="{Binding Cards}" Margin="0,0,-12,0">
+    <ItemsControl.ItemsPanel>
+      <ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate>
+    </ItemsControl.ItemsPanel>
+    <ItemsControl.ItemTemplate>
+      <DataTemplate DataType="vm:PresetCard">
+        <Button Classes="preset" Classes.selected="{Binding IsActive}" Command="{Binding UseCommand}" AutomationProperties.Name="{Binding Name}">
+          <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
+            <Panel Height="92" Margin="0,0,0,18">
+              <Border Classes="diamond" Width="64" Height="64" />
+              <Path Classes="icon" Data="{Binding Icon}" RenderTransform="scale(1.5)" />
+            </Panel>
+            <TextBlock Grid.Row="1" Classes="heading" FontSize="22" Text="{Binding Name}" HorizontalAlignment="Center" />
+            <TextBlock Grid.Row="2" Classes="muted" Text="{Binding Hint}" TextAlignment="Center" />
+            <TextBlock Grid.Row="3" Text="{Binding ActiveLabel}" FontWeight="SemiBold" Foreground="#FF6B72"
+                       HorizontalAlignment="Center" IsVisible="{Binding IsActive}" />
+          </Grid>
+        </Button>
+      </DataTemplate>
+    </ItemsControl.ItemTemplate>
+  </ItemsControl>
+</UserControl>

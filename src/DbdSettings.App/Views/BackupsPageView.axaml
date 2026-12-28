@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DbdSettings.App.ViewModels"
+             x:Class="DbdSettings.App.Views.BackupsPageView"
+             x:DataType="vm:BackupsPage">
+  <StackPanel Spacing="8">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="20" Margin="0,0,0,8">
+      <TextBlock Classes="muted" Text="{Binding T[backup_hint]}" VerticalAlignment="Center" />
+      <Button Grid.Column="1" Classes="action primary" Content="{Binding T[create_backup]}" Command="{Binding CreateCommand}" />
+    </Grid>
+    <Border Classes="card" IsVisible="{Binding IsEmpty}">
+      <TextBlock Classes="muted" Text="{Binding T[no_backups]}" />
+    </Border>
+    <ItemsControl ItemsSource="{Binding Items}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate DataType="vm:BackupItem">
+          <Border Classes="card">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+              <TextBlock Classes="heading" Text="{Binding Date}" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Classes="muted" Text="{Binding Time}" VerticalAlignment="Center" Margin="6,0" />
+              <Button Grid.Column="2" Classes="action" Content="{Binding T[restore]}" Command="{Binding RestoreCommand}" />
+              <Button Grid.Column="3" Classes="action" Content="{Binding T[delete]}" Command="{Binding DeleteCommand}" />
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

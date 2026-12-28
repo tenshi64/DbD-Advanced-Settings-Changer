@@ -1,0 +1,39 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DbdSettings.App.ViewModels"
+             xmlns:v="using:DbdSettings.App.Views"
+             x:Class="DbdSettings.App.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://DbD Settings Changer/Views/Icons.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <FontFamily x:Key="Display">avares://DbD Settings Changer/Assets/Fonts#Oswald, Segoe UI</FontFamily>
+      <Color x:Key="VoidColor">#0B0A0C</Color>
+      <SolidColorBrush x:Key="Void" Color="#0B0A0C" />
+      <SolidColorBrush x:Key="Panel" Color="#B3151317" />
+      <SolidColorBrush x:Key="PanelSolid" Color="#17151A" />
+      <SolidColorBrush x:Key="Raised" Color="#232026" />
+      <SolidColorBrush x:Key="Line" Color="#1FEFE6D5" />
+      <SolidColorBrush x:Key="Bone" Color="#EFE6D5" />
+      <SolidColorBrush x:Key="Ash" Color="#A79E93" />
+      <SolidColorBrush x:Key="Blood" Color="#E5202B" />
+      <SolidColorBrush x:Key="BloodDark" Color="#8E1019" />
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:SettingsPage"><v:SettingsPageView /></DataTemplate>
+    <DataTemplate DataType="vm:PresetsPage"><v:PresetsPageView /></DataTemplate>
+    <DataTemplate DataType="vm:BackupsPage"><v:BackupsPageView /></DataTemplate>
+    <DataTemplate DataType="vm:AboutPage"><v:AboutPageView /></DataTemplate>
+  </Application.DataTemplates>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" Accent="#E5202B" RegionColor="#0B0A0C" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://DbD Settings Changer/Views/Theme.axaml" />
+  </Application.Styles>
+</Application>

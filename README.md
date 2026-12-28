@@ -1,36 +1,88 @@
-# Dead by Daylight | ADVANCED SETTINGS CHANGER
-Advanced Config Editor for Dead by Daylight
-<br /><br />
-## Tutorial
-[![Screenshot](https://github.com/elefelen/ADVANCED_SETTINGS_CHANGER/blob/main/screenshots/thumbnail.png)](https://youtu.be/NEiNAB8ho0o)
+<div align="center">
 
-## More information
-### Dead by Daylight ADVANCED SETTINGS CHANGER is an advanced Config Editor for Dead by Daylight. With this program, you can change all the graphics or audio settings, change the resolution to stretched, or remove the FPS Cap. This application allows you to use ready-made graphics settings prepared for both high-end and low-end PCs. To run this application you will need to install the .NET framework. When the program detects that you do not have it installed, it will launch the installer to help you download it.
+<img src="docs/brand/logo.svg" width="140" alt="Logo: a hook whose shaft is a settings slider">
 
-### It is highly recommended that you change your settings after quitting the game as some changes may not be saved.<br /><br />
+# DbD Settings Changer
+
+An advanced settings editor for Dead by Daylight on Windows.
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-c4141f)](LICENSE)
+
+**[Download the latest version](../../releases/latest)**
+
+<img src="screenshots/graphics.png" width="900" alt="Graphics page">
+
+</div>
+
+## What it does
+
+Dead by Daylight keeps its settings in `GameUserSettings.ini` and `Engine.ini`. This app edits those files for you, including values the in-game menu does not offer.
+
+- **Graphics:** render scale and nine quality settings, each from Low to Awesome
+- **Presets:** Super low, Balanced and Awesome in one click
+- **FPS cap:** any value from 5 to 999
+- **Audio, sensitivity and game options:** volume, mouse and controller sensitivity, stretched resolution, field of view, language and more
+- **Backups:** dated copies you can restore, kept apart for each store version
+- **11 languages:** English, Deutsch, Español, Français, Italiano, Polski, Türkçe, O'zbekcha, Русский, 中文, 日本語
+
+It works with the Steam, Epic Games Store and Microsoft Store versions.
 
 ## How to use
-### The application saves changes automatically as soon as you make any. The program has a backup system for configuration files and creates a file backup when the application is started for the first time. To restore the current files to files that were saved earlier, just click the arrow button in the upper right corner. To create a new restore point, you need to click on the trash can button in the upper right corner.
 
-## Contact 
-#### Join [Discord server](https://discord.com/invite/EY9uaqTS7Z) or dm me: @tenshi128bit <br /><br />
-## New Features
-#### Want to see some new feature in the program? Write on Discord server!<br /><br />
-## Reporting bugs
-#### Submit a bug report on [issues](https://github.com/elefelen/DbD_ADVANCED_SETTINGS_CHANGER/issues) or on a Discord server on the "bug-reports" channel
-## Versions
-#### What platforms does the program support? Steam, Windows Store and Epic Games Store.
-## Operating systems
-#### What operating systems was it created for? Windows only.
-## Download
-#### Download the latest version from [website](http://dbdconfigeditor.epizy.com/) or from [releases](https://github.com/elefelen/dead-by-daylight-advanced-settings-changer/releases).<br /><br />
-## Disclaimer
-### This program is used to change settings in a configuration file as you do manually. Setting everything to the highest setting may damage your computer, for which I am not responsible. Please use the program with caution and consider hardware limitations when changing settings.
+1. Download `DbD-Settings-Changer.exe` from [Releases](../../releases/latest). There is nothing to install: .NET is included.
+2. Launch Dead by Daylight at least once so that its config files exist, then close it.
+3. Open the app, change what you like and press **Apply** (or <kbd>Ctrl</kbd>+<kbd>S</kbd>).
 
-## Screenshots:<br />
-![Screenshot](https://github.com/elefelen/ADVANCED_SETTINGS_CHANGER/blob/main/screenshots/1.png)
-![Screenshot](https://github.com/elefelen/ADVANCED_SETTINGS_CHANGER/blob/main/screenshots/2.png)
-![Screenshot](https://github.com/elefelen/ADVANCED_SETTINGS_CHANGER/blob/main/screenshots/3.png)
-![Screenshot](https://github.com/elefelen/ADVANCED_SETTINGS_CHANGER/blob/main/screenshots/42.png)
-![Screenshot](https://github.com/elefelen/ADVANCED_SETTINGS_CHANGER/blob/main/screenshots/5.png)
-![Screenshot](https://github.com/elefelen/ADVANCED_SETTINGS_CHANGER/blob/main/screenshots/6.png)
+Nothing is written until you press **Apply**. Click **Unsaved changes** to see exactly which values will change. The first time it finds your game, the app makes a backup you can return to on the **Backups** page.
+
+> [!NOTE]
+> The exe is not code-signed, so Windows SmartScreen may warn you the first time. Each release comes with a SHA-256 checksum.
+
+## Good to know
+
+- The game officially supports caps of 30, 59, 60, 90 and 120 FPS and may ignore other values.
+- Game updates can rename or drop settings. A setting your version lacks is shown as "Not in your config file" and is left alone.
+- Very high settings, such as a 200% render scale, put a heavy load on your graphics card.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Presets](screenshots/presets.png) | ![FPS cap](screenshots/fps.png) |
+| ![Audio](screenshots/audio.png) | ![Sensitivity](screenshots/sensitivity.png) |
+| ![Game](screenshots/game.png) | ![Backups](screenshots/backups.png) |
+
+## Development
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download). The interface uses [Avalonia](https://avaloniaui.net), so it also builds and runs on Linux and macOS for development.
+
+```bash
+dotnet run --project src/DbdSettings.App
+```
+
+```bash
+dotnet test
+```
+
+| Folder | Contents |
+|---|---|
+| `src/DbdSettings.Core` | INI editing, game detection, backups, presets, update check. No UI. |
+| `src/DbdSettings.App` | The Avalonia app. Texts live in `Assets/Lang`, one JSON file per language. |
+| `tests/DbdSettings.Tests` | Tests for the core and for the real window, run without a screen |
+| `tools/DbdSettings.Screenshots` | Renders the pictures above: `dotnet run --project tools/DbdSettings.Screenshots -- screenshots` |
+| `tools/smoke` | Tries the finished exe on a real Windows desktop in CI |
+
+**Releasing:** raise `<Version>` in `Directory.Build.props` and merge to `main`. The release workflow runs the tests, builds the exe, tags the commit and publishes the release. The app compares its version with the latest release at startup.
+
+## Authors
+
+- **tenshi** ([@elefelen](https://github.com/elefelen)): original author
+- **hexjasur** ([@hexjasur](https://github.com/hexjasur)): UI redesign and project refactor
+
+Questions and ideas are welcome on [Discord](https://discord.com/invite/EY9uaqTS7Z) or in [Issues](../../issues).
+
+## License
+
+[MIT](LICENSE). The bundled Oswald font is under the [SIL Open Font License](src/DbdSettings.App/Assets/Fonts/OFL.txt).
+
+This is an unofficial fan project. It is not affiliated with or endorsed by Behaviour Interactive. Dead by Daylight is a trademark of its owner. Use the app at your own risk.

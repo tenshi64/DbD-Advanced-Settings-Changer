@@ -1,0 +1,132 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DbdSettings.App.ViewModels"
+             xmlns:s="using:DbdSettings.App.Services"
+             x:Class="DbdSettings.App.Views.SettingsPageView"
+             x:DataType="vm:SettingsPage"
+             x:Name="Root">
+  <UserControl.Styles>
+    <Style Selector="TextBlock.label">
+      <Setter Property="FontSize" Value="14.5" />
+      <Setter Property="Foreground" Value="{StaticResource Bone}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="NumericUpDown">
+      <Setter Property="Width" Value="118" />
+      <Setter Property="FormatString" Value="0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <ItemsControl ItemsSource="{Binding Rows}">
+    <ItemsControl.ItemsPanel>
+      <ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate>
+    </ItemsControl.ItemsPanel>
+    <ItemsControl.ItemTemplate>
+      <DataTemplate DataType="vm:RowViewModel">
+        <Border Classes="card">
+          <Panel>
+            <ContentControl Content="{Binding}" IsVisible="{Binding IsAvailable}" HorizontalContentAlignment="Stretch" />
+            <Grid ColumnDefinitions="220,*" ColumnSpacing="20" IsVisible="{Binding !IsAvailable}" Opacity="0.55">
+              <TextBlock Classes="label" Text="{Binding Label}" />
+              <TextBlock Grid.Column="1" Classes="muted" VerticalAlignment="Center"
+                         Text="{Binding #Root.((vm:SettingsPage)DataContext).T[missing], FallbackValue=''}" />
+            </Grid>
+          </Panel>
+        </Border>
+      </DataTemplate>
+    </ItemsControl.ItemTemplate>
+    <ItemsControl.DataTemplates>
+      <DataTemplate DataType="vm:LevelRow">
+        <Grid ColumnDefinitions="220,*" ColumnSpacing="20">
+          <TextBlock Classes="label" Text="{Binding Label}" />
+          <ItemsControl Grid.Column="1" ItemsSource="{Binding Options}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="vm:LevelOption">
+                <Panel>
+                  <Button Classes="segment" Classes.selected="{Binding IsSelected}" Command="{Binding SelectCommand}"
+                          AutomationProperties.Name="{Binding Name}">
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Name}" />
+                  </Button>
+                  <Border Background="{Binding Brush}" CornerRadius="2" Margin="0,0,4,0" IsVisible="{Binding IsSelected}"
+                          BorderBrush="#66FFFFFF" BorderThickness="1" IsHitTestVisible="False">
+                    <TextBlock Text="{Binding Name}" Foreground="White" FontWeight="SemiBold" FontSize="12.5" Margin="4,0"
+                               TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                  </Border>
+                </Panel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Grid>
+      </DataTemplate>
+      <DataTemplate DataType="vm:NumberRow">
+        <Grid ColumnDefinitions="220,*,Auto,20" ColumnSpacing="20">
+          <TextBlock Classes="label" Text="{Binding Label}" />
+          <Slider Grid.Column="1" Minimum="{Binding Min}" Maximum="{Binding SliderMax}" Value="{Binding SliderValue}"
+                  SmallChange="1" LargeChange="10" Margin="0,-8" AutomationProperties.Name="{Binding Label}" />
+          <NumericUpDown Grid.Column="2" Minimum="{Binding Min}" Maximum="{Binding Max}" Value="{Binding Value}"
+                         AutomationProperties.Name="{Binding Label}" />
+          <TextBlock Grid.Column="3" Text="{Binding Unit}" Foreground="{StaticResource Ash}" Margin="-12,0,0,0" VerticalAlignment="Center" />
+        </Grid>
+      </DataTemplate>
+      <DataTemplate DataType="vm:ToggleRow">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Classes="label" Text="{Binding Label}" />
+          <ToggleSwitch Grid.Column="1" IsChecked="{Binding IsOn}" OnContent="" OffContent="" Margin="0,-6"
+                        MinWidth="0" AutomationProperties.Name="{Binding Label}" />
+        </Grid>
+      </DataTemplate>
+      <DataTemplate DataType="vm:GameLanguageRow">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Classes="label" Text="{Binding Label}" />
+          <ComboBox Grid.Column="1" Width="220" ItemsSource="{Binding Languages}" SelectedItem="{Binding Selected}"
+                    AutomationProperties.Name="{Binding Label}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate DataType="s:Language"><TextBlock Text="{Binding Name}" /></DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+        </Grid>
+      </DataTemplate>
+      <DataTemplate DataType="vm:ResolutionRow">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="10">
+          <TextBlock Classes="label" Text="{Binding Label}" />
+          <NumericUpDown Grid.Column="1" Minimum="{x:Static vm:ResolutionRow.MinSize}" Maximum="{x:Static vm:ResolutionRow.MaxWidth}" Value="{Binding Width}" ToolTip.Tip="{Binding WidthLabel}"
+                         AutomationProperties.Name="{Binding WidthLabel}" />
+          <TextBlock Grid.Column="2" Text="×" Foreground="{StaticResource Ash}" VerticalAlignment="Center" />
+          <NumericUpDown Grid.Column="3" Minimum="{x:Static vm:ResolutionRow.MinSize}" Maximum="{x:Static vm:ResolutionRow.MaxHeight}" Value="{Binding Height}" ToolTip.Tip="{Binding HeightLabel}"
+                         AutomationProperties.Name="{Binding HeightLabel}" />
+          <Button Grid.Column="4" Classes="action" Content="{Binding NativeLabel}" Command="{Binding UseNativeCommand}" />
+        </Grid>
+      </DataTemplate>
+      <DataTemplate DataType="vm:FrameCapRow">
+        <StackPanel Spacing="16" Margin="0,4">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel>
+              <TextBlock Classes="label" Text="{Binding Label}" />
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Classes="title" FontSize="64" Text="{Binding Display}" />
+                <TextBlock Classes="heading" Text="FPS" Foreground="{StaticResource Blood}" VerticalAlignment="Bottom" Margin="0,0,0,16" />
+              </StackPanel>
+            </StackPanel>
+            <NumericUpDown Grid.Column="1" Minimum="{x:Static vm:FrameCapRow.Min}" Maximum="{x:Static vm:FrameCapRow.Max}" Value="{Binding Value}" AutomationProperties.Name="{Binding Label}" />
+          </Grid>
+          <ItemsControl ItemsSource="{Binding Chips}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="vm:FpsChip">
+                <Button Classes="segment chip" Classes.selected="{Binding IsSelected}" Command="{Binding SelectCommand}"
+                        Content="{Binding Name}" Padding="18,9" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Classes="muted" Text="{Binding Note}" Foreground="#E3B341" IsVisible="{Binding IsUnofficial}" />
+        </StackPanel>
+      </DataTemplate>
+    </ItemsControl.DataTemplates>
+  </ItemsControl>
+</UserControl>

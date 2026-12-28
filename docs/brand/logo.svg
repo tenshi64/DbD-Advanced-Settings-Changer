@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>DbD Settings Changer: a hook whose shaft is a settings slider</title>
+  <defs>
+    <radialGradient id="fog" cx=".5" cy=".42" r=".62">
+      <stop offset="0" stop-color="#6b1017"/><stop offset=".55" stop-color="#2a0a0e"/><stop offset="1" stop-color="#0c0a0c"/>
+    </radialGradient>
+    <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf4e6"/><stop offset="1" stop-color="#b9ab93"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4a50"/><stop offset="1" stop-color="#7d0d16"/>
+    </linearGradient>
+  </defs>
+  <path d="M256 14 498 256 256 498 14 256Z" fill="url(#fog)" stroke="url(#edge)" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M256 58 454 256 256 454 58 256Z" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="4"/>
+  <!-- hook -->
+  <circle cx="276" cy="112" r="27" fill="none" stroke="url(#bone)" stroke-width="18"/>
+  <path d="M260 138H292V296C292 372 250 410 206 402C160 394 138 350 146 282L122 300L160 226L196 296L176 284C172 330 184 358 210 362C238 366 260 346 260 296Z" fill="url(#bone)"/>
+  <!-- slider: ticks and knob on the shaft -->
+  <g stroke="url(#bone)" stroke-width="13" stroke-linecap="round">
+    <path d="M318 176H346M318 218H368M318 260H346M318 302H330" stroke-opacity=".75"/>
+  </g>
+  <rect x="232" y="196" width="88" height="44" rx="12" fill="#e5202b" stroke="#0c0a0c" stroke-width="12"/>
+</svg>

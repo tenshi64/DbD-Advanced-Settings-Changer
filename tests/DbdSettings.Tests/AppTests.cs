@@ -1,0 +1,150 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using DbdSettings.App.Services;
+using DbdSettings.App.ViewModels;
+using DbdSettings.App.Views;
+
+namespace DbdSettings.Tests;
+
+/// <summary>Runs the real window without a screen.</summary>
+public sealed class AppTests : IClassFixture<AppTests.Ui>
+{
+    public sealed class Ui : IDisposable
+    {
+        public HeadlessUnitTestSession Session { get; } = HeadlessUnitTestSession.StartNew(typeof(Ui));
+
+        public static AppBuilder BuildAvaloniaApp() =>
+            AppBuilder.Configure<App.App>().UseHeadless(new AvaloniaHeadlessPlatformOptions()).WithInterFont();
+
+        public void Dispose() => Session.Dispose();
+    }
+
+    private readonly Ui _ui;
+
+    public AppTests(Ui ui) => _ui = ui;
+
+    private Task Run(Action test) => _ui.Session.Dispatch(test, CancellationToken.None);
+
+    private static MainWindow Open(string root, bool gameRuns = false)
+    {
+        var main = new MainViewModel(new AppHost { LocalAppData = root, IsGameRunning = () => gameRuns }) { NativeResolution = (1920, 1080) };
+        main.SelectedLanguage = main.Languages.First(l => l.Code == "en");
+        var window = new MainWindow { DataContext = main };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        return window;
+    }
+
+    [Fact]
+    public Task Without_a_game_it_explains_itself_and_recovers_on_retry() => Run(() =>
+    {
+        using var game = new TempGame("SomethingElse");
+        var main = (MainViewModel)Open(game.Root).DataContext!;
+        Assert.True(main.HasNoInstall);
+        Assert.False(main.HasDialog);
+        Assert.Empty(main.Pages);
+
+        var real = Path.Combine(game.Root, "DeadByDaylight", "Saved", "Config", "WindowsClient");
+        Directory.CreateDirectory(real);
+        File.WriteAllText(Path.Combine(real, "GameUserSettings.ini"), TempGame.Settings);
+        main.DetectCommand.Execute(null);
+        Assert.True(main.HasInstall);
+        Assert.Equal(8, main.Pages.Count);
+    });
+
+    [Fact]
+    public Task Looking_at_out_of_range_settings_changes_nothing() => Run(() =>
+    {
+        using var game = new TempGame();
+        File.WriteAllText(game.Install.SettingsPath, """
+            sg.ResolutionQuality=950.000000
+            sg.ShadowQuality=9
+            ScreenRenderSize=0
+            FieldOfView=300
+            MainVolume=oops
+            ResolutionSizeX=0
+            ResolutionSizeY=99999
+            FPSLimitMode=3
+            bUseVSync=
+            Language=xx
+            """);
+        var main = (MainViewModel)Open(game.Root).DataContext!;
+        foreach (var page in main.Pages)
+        {
+            main.SelectedPage = page;
+            Dispatcher.UIThread.RunJobs();
+        }
+        Assert.Empty(main.Changes);
+    });
+
+    [Fact]
+    public Task Clicking_a_level_and_pressing_ctrl_s_saves_it() => Run(() =>
+    {
+        using var game = new TempGame();
+        var window = Open(game.Root);
+        var shadows = window.GetVisualDescendants().OfType<Button>()
+            .First(b => b.DataContext is LevelOption { Name: "Awesome" }
+                && b.GetVisualAncestors().OfType<Control>().Any(c => c.DataContext is LevelRow { Label: "Shadows" }));
+        var center = shadows.TranslatePoint(new Point(shadows.Bounds.Width / 2, shadows.Bounds.Height / 2), window)!.Value;
+        window.MouseDown(center, MouseButton.Left);
+        window.MouseUp(center, MouseButton.Left);
+        Assert.Contains("sg.ShadowQuality=2", File.ReadAllText(game.Install.SettingsPath));
+
+        window.KeyPressQwerty(PhysicalKey.S, RawInputModifiers.Control);
+        Assert.Contains("sg.ShadowQuality=5", File.ReadAllText(game.Install.SettingsPath));
+    });
+
+    [Fact]
+    public Task A_running_game_is_warned_about_before_saving() => Run(() =>
+    {
+        using var game = new TempGame();
+        var main = (MainViewModel)Open(game.Root, gameRuns: true).DataContext!;
+        ((PresetsPage)main.Pages[1]).Cards[2].UseCommand.Execute(null);
+        main.ApplyCommand.Execute(null);
+        Assert.True(main.HasDialog);
+        Assert.Equal(TempGame.Settings, File.ReadAllText(game.Install.SettingsPath));
+
+        main.ConfirmDialogCommand.Execute(null);
+        Assert.Contains("sg.ShadowQuality=5", File.ReadAllText(game.Install.SettingsPath));
+        Assert.False(main.HasChanges);
+    });
+
+    [Fact]
+    public Task Closing_with_unsaved_changes_asks_first() => Run(() =>
+    {
+        using var game = new TempGame();
+        var window = Open(game.Root);
+        var main = (MainViewModel)window.DataContext!;
+        ((PresetsPage)main.Pages[1]).Cards[2].UseCommand.Execute(null);
+        window.Close();
+        Assert.True(window.IsVisible);
+        main.ConfirmDialogCommand.Execute(null);
+        Assert.False(window.IsVisible);
+    });
+
+    [Fact]
+    public Task Every_language_has_every_text_and_keeps_pending_edits() => Run(() =>
+    {
+        using var game = new TempGame();
+        var main = (MainViewModel)Open(game.Root).DataContext!;
+        ((PresetsPage)main.Pages[1]).Cards[2].UseCommand.Execute(null);
+        var pending = main.Changes.Count;
+        foreach (var language in main.Languages)
+        {
+            main.SelectedLanguage = language;
+            Assert.Equal(pending, main.Changes.Count);
+        }
+
+        var folder = new Uri("avares://DbD Settings Changer/Assets/Lang/");
+        HashSet<string> Keys(string code)
+        {
+            using var stream = Avalonia.Platform.AssetLoader.Open(new Uri(folder, code + ".json"));
+            return [.. System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(stream)!.Keys];
+        }
+        Assert.All(main.Languages, l => Assert.Equal(Keys("en").Order(), Keys(l.Code).Order()));
+    });
+}

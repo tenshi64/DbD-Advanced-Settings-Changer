@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Avalonia.Platform;
 
 namespace DbdSettings.App.Services;
@@ -34,9 +35,13 @@ public sealed class Localizer
     private static Dictionary<string, string> Load(string code)
     {
         using var stream = AssetLoader.Open(new Uri(Folder, code + ".json"));
-        return JsonSerializer.Deserialize<Dictionary<string, string>>(stream)!;
+        return JsonSerializer.Deserialize(stream, LanguageJson.Default.DictionaryStringString)!;
     }
 }
+
+/// <summary>Generated JSON reading, because the trimmed exe has no reflection-based one.</summary>
+[JsonSerializable(typeof(Dictionary<string, string>))]
+internal sealed partial class LanguageJson : JsonSerializerContext;
 
 /// <summary>Remembers the chosen language between runs.</summary>
 public sealed class LanguageStore(string appData)

@@ -97,5 +97,13 @@
   "nav_about": "Dastur haqida",
   "role_author": "Asl muallif",
   "role_redesign": "UI va loyihani refaktor qilgan",
-  "unofficial": "Norasmiy muxlislar loyihasi. Behaviour Interactive bilan aloqasi yöq."
+  "unofficial": "Norasmiy muxlislar loyihasi. Behaviour Interactive bilan aloqasi yöq.",
+  "resolution_3d_hint": "100% dan past: FPS köpayadi, tasvir xiralaşadi.",
+  "fsr_hint": "Kiçikroq tasvir çizib, uni kattalaştiradi: FPS köpayadi.",
+  "xess_mode_hint": "Intel upscaling usuli. Raqam öyinga şundayligiça yoziladi.",
+  "vsync_hint": "Tasvir uzilişini yöqotadi, lekin boşqaruv biroz keçikadi.",
+  "copyrighted_music_hint": "Strim qilsangiz yoki video yozsangiz, öçirib qöying.",
+  "heart_icon_hint": "Qotilning yurak urişini ekranda körsatadi.",
+  "survivor_toggle_hint": "Tugmani uşlab turiş örniga bir marta bosiladi.",
+  "killer_toggle_hint": "Tugmani uşlab turiş örniga bir marta bosiladi."
 }

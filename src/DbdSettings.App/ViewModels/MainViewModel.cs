@@ -213,7 +213,7 @@ public sealed partial class MainViewModel : ObservableObject
     [
         new SettingsPage(T, "graphics",
         [
-            new NumberRow(s, T["resolution_3d"], "sg.ResolutionQuality", 1, 999, 200, "%", isDecimal: true),
+            new NumberRow(s, T["resolution_3d"], "sg.ResolutionQuality", 1, 999, 200, "%", isDecimal: true) { Hint = T.Hint("resolution_3d") },
             Level("view_distance", "sg.ViewDistanceQuality"),
             new LevelRow(s, T, T["anti_aliasing"], "sg.AntiAliasingQuality", canDisable: true),
             Level("shadows", "sg.ShadowQuality"),
@@ -228,7 +228,7 @@ public sealed partial class MainViewModel : ObservableObject
             Level("animations", "sg.AnimationQuality"),
             Toggle("fsr", "EnableFSR"),
             new NumberRow(s, T["fsr_sharpness"], "SharpnessValue", 0, 100, 10, "", isDecimal: true, decimals: 2),
-            new NumberRow(s, T["xess_mode"], "XeSSMode", 0, 10, 6, ""),
+            new NumberRow(s, T["xess_mode"], "XeSSMode", 0, 10, 6, "") { Hint = T.Hint("xess_mode") },
         ]),
         new PresetsPage(s, T),
         new SettingsPage(T, "fps", [new FrameCapRow(s, T), Toggle("vsync", "bUseVSync")]),
@@ -271,7 +271,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     private LevelRow Level(string label, string key) => new(Session!, T, T[label], key);
 
-    private ToggleRow Toggle(string label, string key) => new(Session!, T[label], key);
+    private ToggleRow Toggle(string label, string key) => new(Session!, T[label], key) { Hint = T.Hint(label) };
 
     private void ReloadBackups()
     {

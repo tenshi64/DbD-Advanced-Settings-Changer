@@ -97,5 +97,13 @@
   "nav_about": "Informazioni",
   "role_author": "Autore originale",
   "role_redesign": "Nuova interfaccia e refactoring del progetto",
-  "unofficial": "Progetto amatoriale non ufficiale, non affiliato a Behaviour Interactive."
+  "unofficial": "Progetto amatoriale non ufficiale, non affiliato a Behaviour Interactive.",
+  "resolution_3d_hint": "Sotto il 100%: più FPS, immagine più sfocata.",
+  "fsr_hint": "Disegna un'immagine più piccola e la ingrandisce per avere più FPS.",
+  "xess_mode_hint": "L'upscaling di Intel. Il numero passa al gioco così com'è.",
+  "vsync_hint": "Evita lo strappo dell'immagine, ma aggiunge ritardo.",
+  "copyrighted_music_hint": "Disattivala se trasmetti o registri.",
+  "heart_icon_hint": "Mostra sullo schermo il battito del killer.",
+  "survivor_toggle_hint": "Premi una volta invece di tenere premuto.",
+  "killer_toggle_hint": "Premi una volta invece di tenere premuto."
 }

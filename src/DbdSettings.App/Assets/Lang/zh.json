@@ -97,5 +97,13 @@
   "nav_about": "关于",
   "role_author": "原作者",
   "role_redesign": "界面重新设计与项目重构",
-  "unofficial": "非官方粉丝项目，与 Behaviour Interactive 无关。"
+  "unofficial": "非官方粉丝项目，与 Behaviour Interactive 无关。",
+  "resolution_3d_hint": "低于 100%：帧数更高，画面更模糊。",
+  "fsr_hint": "先渲染较小的画面再放大，以提高帧数。",
+  "xess_mode_hint": "英特尔的超分辨率技术。数值会原样写入游戏。",
+  "vsync_hint": "消除画面撕裂，但会增加输入延迟。",
+  "copyrighted_music_hint": "直播或录制时请关闭。",
+  "heart_icon_hint": "在屏幕上显示杀手的心跳。",
+  "survivor_toggle_hint": "按一次即可，无需按住。",
+  "killer_toggle_hint": "按一次即可，无需按住。"
 }

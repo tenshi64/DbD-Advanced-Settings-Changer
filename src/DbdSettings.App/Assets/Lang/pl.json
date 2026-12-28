@@ -97,5 +97,13 @@
   "nav_about": "O programie",
   "role_author": "Autor oryginału",
   "role_redesign": "Nowy interfejs i refaktoryzacja projektu",
-  "unofficial": "Nieoficjalny projekt fanowski, niezwiązany z Behaviour Interactive."
+  "unofficial": "Nieoficjalny projekt fanowski, niezwiązany z Behaviour Interactive.",
+  "resolution_3d_hint": "Poniżej 100%: więcej FPS, mniej ostry obraz.",
+  "fsr_hint": "Rysuje mniejszy obraz i go powiększa, by zyskać FPS.",
+  "xess_mode_hint": "Skalowanie Intela. Liczba trafia do gry bez zmian.",
+  "vsync_hint": "Zapobiega rozrywaniu obrazu, ale zwiększa opóźnienie.",
+  "copyrighted_music_hint": "Wyłącz, jeśli streamujesz lub nagrywasz.",
+  "heart_icon_hint": "Pokazuje na ekranie bicie serca zabójcy.",
+  "survivor_toggle_hint": "Naciśnij raz zamiast przytrzymywać przycisk.",
+  "killer_toggle_hint": "Naciśnij raz zamiast przytrzymywać przycisk."
 }

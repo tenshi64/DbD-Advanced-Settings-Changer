@@ -30,6 +30,9 @@ public sealed class Localizer
 
     public string this[string key] => _texts.GetValueOrDefault(key) ?? English[key];
 
+    /// <summary>The short explanation of a setting, for those that have one.</summary>
+    public string? Hint(string key) => _texts.GetValueOrDefault(key + "_hint") ?? English.GetValueOrDefault(key + "_hint");
+
     public static bool Exists(string? code) => Languages.Any(l => l.Code == code);
 
     private static Dictionary<string, string> Load(string code)

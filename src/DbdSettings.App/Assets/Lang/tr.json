@@ -97,5 +97,13 @@
   "nav_about": "Hakkında",
   "role_author": "Orijinal yazar",
   "role_redesign": "Arayüz yenileme ve proje düzenlemesi",
-  "unofficial": "Resmî olmayan hayran projesi. Behaviour Interactive ile bağlantısı yoktur."
+  "unofficial": "Resmî olmayan hayran projesi. Behaviour Interactive ile bağlantısı yoktur.",
+  "resolution_3d_hint": "%100'ün altı: daha çok FPS, daha bulanık görüntü.",
+  "fsr_hint": "Daha küçük bir görüntü çizip büyütür, FPS artar.",
+  "xess_mode_hint": "Intel'in ölçekleyicisi. Sayı oyuna olduğu gibi yazılır.",
+  "vsync_hint": "Ekran yırtılmasını önler ama giriş gecikmesi ekler.",
+  "copyrighted_music_hint": "Yayın veya kayıt yapıyorsan kapat.",
+  "heart_icon_hint": "Katilin kalp atışını ekranda gösterir.",
+  "survivor_toggle_hint": "Tuşu basılı tutmak yerine bir kez basılır.",
+  "killer_toggle_hint": "Tuşu basılı tutmak yerine bir kez basılır."
 }

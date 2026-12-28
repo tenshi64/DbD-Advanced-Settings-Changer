@@ -64,9 +64,12 @@
       </DataTemplate>
       <DataTemplate DataType="vm:NumberRow">
         <Grid ColumnDefinitions="220,*,Auto,20" ColumnSpacing="20">
-          <TextBlock Classes="label" Text="{Binding Label}" />
+          <StackPanel VerticalAlignment="Center" Spacing="2">
+            <TextBlock Classes="label" Text="{Binding Label}" />
+            <TextBlock Classes="muted" FontSize="12" Text="{Binding Hint}" IsVisible="{Binding Hint, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </StackPanel>
           <Slider Grid.Column="1" Minimum="{Binding Min}" Maximum="{Binding SliderMax}" Value="{Binding SliderValue}"
-                  SmallChange="{Binding Step}" LargeChange="10" Margin="0,-8" AutomationProperties.Name="{Binding Label}" />
+                  SmallChange="{Binding Step}" LargeChange="10" Margin="0,-8" VerticalAlignment="Center" AutomationProperties.Name="{Binding Label}" />
           <NumericUpDown Grid.Column="2" Minimum="{Binding Min}" Maximum="{Binding Max}" Value="{Binding Value}"
                          Increment="{Binding Step}" FormatString="{Binding Format}"
                          AutomationProperties.Name="{Binding Label}" />
@@ -75,7 +78,10 @@
       </DataTemplate>
       <DataTemplate DataType="vm:ToggleRow">
         <Grid ColumnDefinitions="*,Auto">
-          <TextBlock Classes="label" Text="{Binding Label}" />
+          <StackPanel VerticalAlignment="Center" Spacing="2">
+            <TextBlock Classes="label" Text="{Binding Label}" />
+            <TextBlock Classes="muted" FontSize="12" Text="{Binding Hint}" IsVisible="{Binding Hint, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </StackPanel>
           <ToggleButton Grid.Column="1" Classes="switch" IsChecked="{Binding IsOn}" AutomationProperties.Name="{Binding Label}" />
         </Grid>
       </DataTemplate>

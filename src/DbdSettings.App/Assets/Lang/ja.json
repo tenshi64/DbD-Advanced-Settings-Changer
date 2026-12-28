@@ -97,5 +97,13 @@
   "nav_about": "情報",
   "role_author": "原作者",
   "role_redesign": "UIの刷新とプロジェクトのリファクタリング",
-  "unofficial": "非公式のファンプロジェクトです。Behaviour Interactive とは関係ありません。"
+  "unofficial": "非公式のファンプロジェクトです。Behaviour Interactive とは関係ありません。",
+  "resolution_3d_hint": "100%未満：FPSは上がり、画面はぼやけます。",
+  "fsr_hint": "小さく描画して拡大し、FPSを上げます。",
+  "xess_mode_hint": "Intelのアップスケーラー。数値はそのままゲームに渡されます。",
+  "vsync_hint": "画面のティアリングを防ぎますが、入力遅延が増えます。",
+  "copyrighted_music_hint": "配信や録画をする場合はオフにしてください。",
+  "heart_icon_hint": "キラーの心音を画面に表示します。",
+  "survivor_toggle_hint": "長押しの代わりに一度押すだけです。",
+  "killer_toggle_hint": "長押しの代わりに一度押すだけです。"
 }

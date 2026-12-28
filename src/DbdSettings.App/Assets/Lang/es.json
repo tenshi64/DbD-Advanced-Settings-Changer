@@ -97,5 +97,13 @@
   "nav_about": "Acerca de",
   "role_author": "Autor original",
   "role_redesign": "Rediseño de la interfaz y refactorización",
-  "unofficial": "Proyecto de fans no oficial, sin relación con Behaviour Interactive."
+  "unofficial": "Proyecto de fans no oficial, sin relación con Behaviour Interactive.",
+  "resolution_3d_hint": "Por debajo del 100 %: más FPS, imagen más borrosa.",
+  "fsr_hint": "Dibuja una imagen más pequeña y la amplía para ganar FPS.",
+  "xess_mode_hint": "El reescalado de Intel. El número pasa al juego tal cual.",
+  "vsync_hint": "Evita el desgarro de imagen, pero añade retardo.",
+  "copyrighted_music_hint": "Desactívalo si transmites o grabas.",
+  "heart_icon_hint": "Muestra en pantalla el latido del asesino.",
+  "survivor_toggle_hint": "Pulsa una vez en lugar de mantener el botón.",
+  "killer_toggle_hint": "Pulsa una vez en lugar de mantener el botón."
 }

@@ -14,6 +14,9 @@ public abstract class RowViewModel(SettingsSession session, string label) : Obse
 
     public string Label { get; } = label;
 
+    /// <summary>What the setting does, when its name does not say enough.</summary>
+    public string? Hint { get; init; }
+
     public abstract bool IsAvailable { get; }
 
     /// <summary>Re-reads every value after the session changed.</summary>

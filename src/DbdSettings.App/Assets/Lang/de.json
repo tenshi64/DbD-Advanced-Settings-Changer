@@ -97,5 +97,13 @@
   "nav_about": "Info",
   "role_author": "Ursprünglicher Autor",
   "role_redesign": "Neue Oberfläche und Projekt-Refactoring",
-  "unofficial": "Inoffizielles Fanprojekt ohne Verbindung zu Behaviour Interactive."
+  "unofficial": "Inoffizielles Fanprojekt ohne Verbindung zu Behaviour Interactive.",
+  "resolution_3d_hint": "Unter 100 %: mehr FPS, unschärferes Bild.",
+  "fsr_hint": "Berechnet ein kleineres Bild und vergrößert es für mehr FPS.",
+  "xess_mode_hint": "Intels Upscaler. Die Zahl geht unverändert ans Spiel.",
+  "vsync_hint": "Verhindert Tearing, erhöht aber die Eingabeverzögerung.",
+  "copyrighted_music_hint": "Beim Streamen oder Aufnehmen ausschalten.",
+  "heart_icon_hint": "Zeigt den Herzschlag des Killers auf dem Bildschirm.",
+  "survivor_toggle_hint": "Einmal drücken statt gedrückt halten.",
+  "killer_toggle_hint": "Einmal drücken statt gedrückt halten."
 }

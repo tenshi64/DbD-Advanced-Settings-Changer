@@ -97,5 +97,13 @@
   "nav_about": "À propos",
   "role_author": "Auteur original",
   "role_redesign": "Refonte de l'interface et du projet",
-  "unofficial": "Projet de fan non officiel, sans lien avec Behaviour Interactive."
+  "unofficial": "Projet de fan non officiel, sans lien avec Behaviour Interactive.",
+  "resolution_3d_hint": "Sous 100 % : plus de FPS, image plus floue.",
+  "fsr_hint": "Calcule une image plus petite et l'agrandit pour gagner des FPS.",
+  "xess_mode_hint": "L'upscaling d'Intel. Le nombre est transmis tel quel au jeu.",
+  "vsync_hint": "Évite le déchirement de l'image, mais ajoute de la latence.",
+  "copyrighted_music_hint": "À désactiver si vous streamez ou enregistrez.",
+  "heart_icon_hint": "Affiche à l'écran les battements de cœur du tueur.",
+  "survivor_toggle_hint": "Appuyer une fois au lieu de maintenir la touche.",
+  "killer_toggle_hint": "Appuyer une fois au lieu de maintenir la touche."
 }

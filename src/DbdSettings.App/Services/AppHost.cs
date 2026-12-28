@@ -10,6 +10,7 @@ public sealed class AppHost
     public required string LocalAppData { get; init; }
     public Version Version { get; init; } = Assembly.GetExecutingAssembly().GetName().Version is { } v ? new Version(v.Major, v.Minor, v.Build) : new Version(0, 0, 0);
     public string RepositoryUrl { get; init; } = Metadata("RepositoryUrl");
+    public DateTime Today { get; init; } = DateTime.Today;
     public Func<bool> IsGameRunning { get; init; } = GameInstall.IsGameRunning;
     public Func<Task<Release?>>? FindUpdate { get; init; }
     public Action<string> OpenUrl { get; init; } = url => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });

@@ -21,6 +21,15 @@
     <Border Classes="card">
       <Grid ColumnDefinitions="*,Auto">
         <StackPanel Spacing="2">
+          <TextBlock Text="{Binding T[snow]}" FontSize="14.5" Foreground="{StaticResource Bone}" />
+          <TextBlock Classes="muted" FontSize="12" Text="{Binding T[snow_hint]}" />
+        </StackPanel>
+        <ToggleButton Grid.Column="1" Classes="switch" IsChecked="{Binding Main.IsSnowOn}" AutomationProperties.Name="{Binding T[snow]}" />
+      </Grid>
+    </Border>
+    <Border Classes="card">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="2">
           <TextBlock Classes="heading" Text="tenshi" />
           <TextBlock Classes="muted" Text="{Binding T[role_author]}" />
         </StackPanel>

@@ -11,6 +11,8 @@ using DbdSettings.App.Views;
 using DbdSettings.Core;
 
 var output = Directory.CreateDirectory(args.FirstOrDefault() ?? "screenshots").FullName;
+// The README shows the app without its New Year snow. SCREENSHOT_DATE=2026-12-31 shows it.
+var today = DateTime.Parse(Environment.GetEnvironmentVariable("SCREENSHOT_DATE") ?? "2026-07-01", System.Globalization.CultureInfo.InvariantCulture);
 var home = Directory.CreateTempSubdirectory("dbd-screenshots").FullName;
 
 AppBuilder.Configure<App>()
@@ -62,7 +64,7 @@ finally
 
 MainWindow Open(string localAppData, out MainViewModel main)
 {
-    main = new MainViewModel(new AppHost { LocalAppData = localAppData, IsGameRunning = () => false, OpenUrl = _ => { } })
+    main = new MainViewModel(new AppHost { LocalAppData = localAppData, IsGameRunning = () => false, Today = today, OpenUrl = _ => { } })
     {
         NativeResolution = (1920, 1080),
     };
@@ -77,7 +79,8 @@ void Save(MainWindow window, string name)
 {
     for (var i = 0; i < 40; i++)
     {
-        Dispatcher.UIThread.RunJobs();
+        // Leaves out background work: the snow timer never runs dry.
+        Dispatcher.UIThread.RunJobs(DispatcherPriority.Input);
         AvaloniaHeadlessPlatform.ForceRenderTimerTick();
         Thread.Sleep(10);
     }

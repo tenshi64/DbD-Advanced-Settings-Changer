@@ -29,9 +29,9 @@ public sealed class AppTests : IClassFixture<AppTests.Ui>
 
     private Task Run(Action test) => _ui.Session.Dispatch(test, CancellationToken.None);
 
-    private static MainWindow Open(string root, bool gameRuns = false)
+    private static MainWindow Open(string root, bool gameRuns = false, string today = "2026-07-01")
     {
-        var main = new MainViewModel(new AppHost { LocalAppData = root, IsGameRunning = () => gameRuns }) { NativeResolution = (1920, 1080) };
+        var main = new MainViewModel(new AppHost { LocalAppData = root, IsGameRunning = () => gameRuns, Today = DateTime.Parse(today, System.Globalization.CultureInfo.InvariantCulture) }) { NativeResolution = (1920, 1080) };
         main.SelectedLanguage = main.Languages.First(l => l.Code == "en");
         var window = new MainWindow { DataContext = main };
         window.Show();
@@ -54,6 +54,44 @@ public sealed class AppTests : IClassFixture<AppTests.Ui>
         main.DetectCommand.Execute(null);
         Assert.True(main.HasInstall);
         Assert.Equal(8, main.Pages.Count);
+    });
+
+    [Theory]
+    [InlineData("2026-12-01", true)]
+    [InlineData("2027-01-31", true)]
+    [InlineData("2026-11-30", false)]
+    [InlineData("2027-02-01", false)]
+    public Task Snow_falls_only_around_New_Year(string today, bool snows) => Run(() =>
+    {
+        using var game = new TempGame();
+        var winter = Open(game.Root, today: today).FindControl<WinterScene>("Winter")!;
+        Assert.Equal(snows, winter.IsVisible);
+        Assert.Equal(snows, winter.IsMoving);
+    });
+
+    [Fact]
+    public Task Snow_can_be_turned_off_for_good() => Run(() =>
+    {
+        using var game = new TempGame();
+        var window = Open(game.Root, today: "2026-12-31");
+        var main = (MainViewModel)window.DataContext!;
+        main.SelectedPage = main.Pages.OfType<AboutPage>().Single();
+        Dispatcher.UIThread.RunJobs();
+        window.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.ToggleButton>().Single(b => b.Classes.Contains("switch")).IsChecked = false;
+        Dispatcher.UIThread.RunJobs();
+        Assert.False(window.FindControl<WinterScene>("Winter")!.IsMoving);
+
+        var next = (MainViewModel)Open(game.Root, today: "2026-12-31").DataContext!;
+        Assert.False(next.ShowsSnow);
+        next.IsSnowOn = true;
+        var last = Open(game.Root, today: "2026-12-31");
+        Assert.True(((MainViewModel)last.DataContext!).ShowsSnow);
+        var button = last.FindControl<Avalonia.Controls.Primitives.ToggleButton>("SnowButton")!;
+        var center = button.TranslatePoint(new Point(button.Bounds.Width / 2, button.Bounds.Height / 2), last)!.Value;
+        last.MouseDown(center, MouseButton.Left);
+        last.MouseUp(center, MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
+        Assert.False(last.FindControl<WinterScene>("Winter")!.IsVisible);
     });
 
     [Fact]

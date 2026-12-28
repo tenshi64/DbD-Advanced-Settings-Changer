@@ -105,5 +105,7 @@
   "copyrighted_music_hint": "配信や録画をする場合はオフにしてください。",
   "heart_icon_hint": "キラーの心音を画面に表示します。",
   "survivor_toggle_hint": "長押しの代わりに一度押すだけです。",
+  "snow": "お正月ムード",
+  "snow_hint": "12月と1月に雪と明かりを表示します。",
   "killer_toggle_hint": "長押しの代わりに一度押すだけです。"
 }

@@ -80,8 +80,10 @@ public sealed partial class BackupsPage(MainViewModel main, GameInstall install,
     public void ReloadList() => OnPropertyChanged(string.Empty);
 }
 
-public sealed partial class AboutPage(AppHost host, Localizer texts) : PageViewModel(texts, "about")
+public sealed partial class AboutPage(MainViewModel main, AppHost host, Localizer texts) : PageViewModel(texts, "about")
 {
+    public MainViewModel Main { get; } = main;
+
     public string Version { get; } = "v" + host.Version;
 
     [RelayCommand]

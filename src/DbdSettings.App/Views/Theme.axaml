@@ -165,7 +165,7 @@
   </Style>
 
   <!-- Title bar buttons -->
-  <Style Selector="Button.caption">
+  <Style Selector=":is(Button).caption">
     <Setter Property="Width" Value="46" />
     <Setter Property="VerticalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -175,6 +175,26 @@
     <Setter Property="CornerRadius" Value="0" />
     <Setter Property="Padding" Value="0" />
     <Setter Property="Focusable" Value="False" />
+  </Style>
+  <Style Selector="ToggleButton.caption">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="Back" Background="Transparent">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ToggleButton.caption:pointerover /template/ Border#Back">
+    <Setter Property="Background" Value="#1AEFE6D5" />
+  </Style>
+  <Style Selector="ToggleButton.caption Path.icon">
+    <Setter Property="Stroke" Value="#FF6B72" />
+    <Setter Property="StrokeThickness" Value="1.4" />
+  </Style>
+  <Style Selector="ToggleButton.caption:not(:checked) Path.icon">
+    <Setter Property="Stroke" Value="{StaticResource Ash}" />
+    <Setter Property="Opacity" Value="0.55" />
   </Style>
   <Style Selector="Button.caption:pointerover /template/ ContentPresenter">
     <Setter Property="Background" Value="#1AEFE6D5" />

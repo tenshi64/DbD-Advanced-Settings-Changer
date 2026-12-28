@@ -105,5 +105,7 @@
   "copyrighted_music_hint": "Turn off if you stream or record.",
   "heart_icon_hint": "Shows the killer's heartbeat on screen.",
   "survivor_toggle_hint": "Press once instead of holding the button.",
+  "snow": "New Year mood",
+  "snow_hint": "Snow and lights in December and January.",
   "killer_toggle_hint": "Press once instead of holding the button."
 }

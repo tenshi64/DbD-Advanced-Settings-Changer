@@ -87,6 +87,13 @@ Click 400 2
 Check ([Native]::IsZoomed($hwnd)) 'double-clicking the title bar maximizes'
 Click 400 2
 Check (-not [Native]::IsZoomed($hwnd)) 'double-clicking again restores'
+if ((Get-Date).Month -in 12, 1) {
+    $off = Join-Path $env:LOCALAPPDATA 'DbD Settings Changer\Data\Configs\snow.off'
+    Click 161
+    Check (Test-Path $off) 'the title bar button stops the snow'
+    Click 161
+    Check (-not (Test-Path $off)) 'and starts it again'
+}
 Click 23
 Check $process.WaitForExit(5000) 'the close button closes the app'
 Check (Test-Path (Join-Path $env:LOCALAPPDATA 'DbD Settings Changer\Backups\Steam\*\GameUserSettings.ini')) 'the first backup was made'

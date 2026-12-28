@@ -13,6 +13,7 @@ public sealed partial class MainViewModel : ObservableObject
 {
     private readonly AppHost _host;
     private readonly LanguageStore _languages;
+    private readonly WinterMood _winter;
     private readonly Dictionary<string, SettingsSession> _sessions = [];
     private Release? _update;
 
@@ -20,6 +21,8 @@ public sealed partial class MainViewModel : ObservableObject
     {
         _host = host;
         _languages = new LanguageStore(host.AppData);
+        _winter = new WinterMood(host.AppData);
+        IsSnowOn = _winter.IsOn;
         Backups = new BackupStore(host.AppData);
         T = new Localizer(_languages.Read());
         Detect();
@@ -59,6 +62,14 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasUpdate))]
     public partial string? UpdateVersion { get; private set; }
+
+    /// <summary>The player's choice. The snow itself only falls in the New Year months.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsSnow))]
+    public partial bool IsSnowOn { get; set; }
+
+    public bool IsWinter => WinterMood.IsSeason(_host.Today);
+    public bool ShowsSnow => IsSnowOn && IsWinter;
 
     public bool HasDialog => Dialog is not null;
     public bool HasUpdate => UpdateVersion is not null;
@@ -171,6 +182,8 @@ public sealed partial class MainViewModel : ObservableObject
             _host.OpenUrl(_update.Url);
     }
 
+    partial void OnIsSnowOnChanged(bool value) => _winter.Set(value);
+
     partial void OnSelectedInstallChanged(GameInstall? value)
     {
         if (value is not null && !_sessions.ContainsKey(value.Id))
@@ -266,7 +279,7 @@ public sealed partial class MainViewModel : ObservableObject
             Toggle("haptics", "HapticsVibrationPS5"),
         ]),
         new BackupsPage(this, install, T),
-        new AboutPage(_host, T),
+        new AboutPage(this, _host, T),
     ];
 
     private LevelRow Level(string label, string key) => new(Session!, T, T[label], key);

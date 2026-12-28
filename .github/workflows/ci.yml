@@ -21,11 +21,19 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet test DbdSettingsChanger.slnx -c Release
-      - name: Build the exe
-        run: dotnet publish src/DbdSettings.App -p:PublishProfile=win-x64 -o artifacts
-      - name: Try the exe on this Windows desktop
+      - name: Build the installer and the portable zip
+        shell: bash
+        run: ./tools/package.sh
+      - name: Try the portable exe on this Windows desktop
         shell: pwsh
-        run: ./tools/smoke/smoke-test.ps1 -Exe "artifacts/DbD Settings Changer.exe" -Output smoke
+        run: |
+          Expand-Archive artifacts/release/DbD-Settings-Changer-Portable.zip portable
+          ./tools/smoke/smoke-test.ps1 -Exe "portable/DbD Settings Changer.exe" -Output smoke
+      - name: Try the installer
+        shell: pwsh
+        run: |
+          ./tools/smoke/installer-test.ps1 -Setup artifacts/release/DbD-Settings-Changer-Setup.exe -Output smoke -Language en
+          ./tools/smoke/installer-test.ps1 -Setup artifacts/release/DbD-Settings-Changer-Setup.exe -Output smoke -Language uz
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -34,4 +42,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: DbD-Settings-Changer-preview
-          path: artifacts/*.exe
+          path: artifacts/release/*

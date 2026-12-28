@@ -1,7 +1,7 @@
 <Project>
   <!-- Bump Version and push to main: the release workflow builds, tags and publishes it. -->
   <PropertyGroup>
-    <Version>5.1.0</Version>
+    <Version>5.0.0</Version>
     <Authors>tenshi;hexjasur</Authors>
     <Copyright>© tenshi and contributors</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

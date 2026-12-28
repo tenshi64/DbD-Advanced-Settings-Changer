@@ -20,6 +20,7 @@ public sealed partial class MainWindow : Window
     protected override void OnOpened(EventArgs e)
     {
         base.OnOpened(e);
+        FitToScreen();
         if (DataContext is not MainViewModel main)
             return;
         if (Screens.Primary is { } screen)
@@ -29,6 +30,28 @@ public sealed partial class MainWindow : Window
             _closeConfirmed = true;
             Close();
         };
+    }
+
+    /// <summary>Shrinks the window on small screens, where its title bar would end up out of reach.</summary>
+    private void FitToScreen()
+    {
+        if (Screens.ScreenFromWindow(this) is not { } screen || WindowState != WindowState.Normal)
+            return;
+
+        const int margin = 16;
+        var area = screen.WorkingArea;
+        var width = area.Width / screen.Scaling - margin;
+        var height = area.Height / screen.Scaling - margin;
+        if (Width <= width && Height <= height)
+            return;
+
+        MinWidth = Math.Min(MinWidth, width);
+        MinHeight = Math.Min(MinHeight, height);
+        Width = Math.Min(Width, width);
+        Height = Math.Min(Height, height);
+        Position = new PixelPoint(
+            area.X + (int)((area.Width - Width * screen.Scaling) / 2),
+            area.Y + (int)((area.Height - Height * screen.Scaling) / 2));
     }
 
     protected override void OnClosing(WindowClosingEventArgs e)

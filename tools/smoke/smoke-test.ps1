@@ -73,6 +73,7 @@ function Start-App {
 
 # 1. No game: version 4 crashed here with "SelectedIndex = 0".
 Start-App
+Check ((Rect).Top -ge 0) 'the title bar is on the screen'
 Shot 'windows-no-game'
 Click 23
 Check $process.WaitForExit(5000) 'the close button closes the app'

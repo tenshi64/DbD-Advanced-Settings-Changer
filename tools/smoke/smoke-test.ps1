@@ -48,12 +48,6 @@ function Shot([string]$name) {
     $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
     $graphics.CopyFromScreen(0, 0, 0, 0, $bitmap.Size)
     $bitmap.Save((Join-Path (Resolve-Path $Output) "$name.png"))
-    if ($env:SMOKE_LOG_PICTURES) {
-        $small = New-Object System.Drawing.Bitmap $bitmap, 1024, 768
-        $stream = New-Object System.IO.MemoryStream
-        $small.Save($stream, [System.Drawing.Imaging.ImageFormat]::Jpeg)
-        Write-Host "PICTURE $name $([Convert]::ToBase64String($stream.ToArray()))"
-    }
 }
 function Check([bool]$ok, [string]$what) {
     if ($ok) { Write-Host "ok: $what" } else { Shot 'failure'; throw "FAILED: $what" }

@@ -25,8 +25,6 @@ jobs:
         run: dotnet publish src/DbdSettings.App -p:PublishProfile=win-x64 -o artifacts
       - name: Try the exe on this Windows desktop
         shell: pwsh
-        env:
-          SMOKE_LOG_PICTURES: 1
         run: ./tools/smoke/smoke-test.ps1 -Exe "artifacts/DbD Settings Changer.exe" -Output smoke
       - uses: actions/upload-artifact@v4
         if: always()

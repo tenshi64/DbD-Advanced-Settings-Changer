@@ -76,8 +76,7 @@
       <DataTemplate DataType="vm:ToggleRow">
         <Grid ColumnDefinitions="*,Auto">
           <TextBlock Classes="label" Text="{Binding Label}" />
-          <ToggleSwitch Grid.Column="1" IsChecked="{Binding IsOn}" OnContent="" OffContent="" Margin="0,-6"
-                        MinWidth="0" AutomationProperties.Name="{Binding Label}" />
+          <ToggleButton Grid.Column="1" Classes="switch" IsChecked="{Binding IsOn}" AutomationProperties.Name="{Binding Label}" />
         </Grid>
       </DataTemplate>
       <DataTemplate DataType="vm:GameLanguageRow">

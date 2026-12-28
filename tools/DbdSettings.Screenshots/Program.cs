@@ -69,7 +69,7 @@ MainWindow Open(string localAppData, out MainViewModel main)
     main.SelectedLanguage = main.Languages.First(l => l.Code == "en");
     var window = new MainWindow { DataContext = main };
     window.Show();
-    window.SetRenderScaling(2);
+    window.SetRenderScaling(double.Parse(Environment.GetEnvironmentVariable("SCREENSHOT_SCALE") ?? "2", System.Globalization.CultureInfo.InvariantCulture));
     return window;
 }
 

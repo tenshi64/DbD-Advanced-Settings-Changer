@@ -66,8 +66,9 @@
         <Grid ColumnDefinitions="220,*,Auto,20" ColumnSpacing="20">
           <TextBlock Classes="label" Text="{Binding Label}" />
           <Slider Grid.Column="1" Minimum="{Binding Min}" Maximum="{Binding SliderMax}" Value="{Binding SliderValue}"
-                  SmallChange="1" LargeChange="10" Margin="0,-8" AutomationProperties.Name="{Binding Label}" />
+                  SmallChange="{Binding Step}" LargeChange="10" Margin="0,-8" AutomationProperties.Name="{Binding Label}" />
           <NumericUpDown Grid.Column="2" Minimum="{Binding Min}" Maximum="{Binding Max}" Value="{Binding Value}"
+                         Increment="{Binding Step}" FormatString="{Binding Format}"
                          AutomationProperties.Name="{Binding Label}" />
           <TextBlock Grid.Column="3" Text="{Binding Unit}" Foreground="{StaticResource Ash}" Margin="-12,0,0,0" VerticalAlignment="Center" />
         </Grid>

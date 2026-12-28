@@ -18,10 +18,10 @@ An advanced settings editor for Dead by Daylight on Windows.
 
 Dead by Daylight keeps its settings in `GameUserSettings.ini` and `Engine.ini`. This app edits those files for you, including values the in-game menu does not offer.
 
-- **Graphics:** render scale and nine quality settings, each from Low to Awesome
+- **Graphics:** render scale, twelve quality settings, each from Low to Awesome, and FSR and XeSS upscaling
 - **Presets:** Super low, Balanced and Awesome in one click
 - **FPS cap:** any value from 5 to 999
-- **Audio, sensitivity and game options:** volume, mouse and controller sensitivity, stretched resolution, field of view, language and more
+- **Audio, sensitivity and game options:** volume, mouse and controller sensitivity, stretched resolution, field of view, HUD and menu scale, gamma, language and more
 - **Backups:** dated copies you can restore, kept apart for each store version
 - **11 languages:** English, Deutsch, Español, Français, Italiano, Polski, Türkçe, O'zbekcha, Русский, 中文, 日本語
 

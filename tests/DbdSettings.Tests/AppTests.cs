@@ -99,6 +99,21 @@ public sealed class AppTests : IClassFixture<AppTests.Ui>
     });
 
     [Fact]
+    public Task Fractional_settings_keep_their_digits() => Run(() =>
+    {
+        using var game = new TempGame();
+        File.AppendAllText(game.Install.SettingsPath, "\nGamma=3.200000\n");
+        var main = (MainViewModel)Open(game.Root).DataContext!;
+        var gamma = main.Pages.OfType<SettingsPage>().SelectMany(p => p.Rows).OfType<NumberRow>().Single(r => r.Label == "Gamma");
+        Assert.Equal(3.2m, gamma.Value);
+        Assert.Empty(main.Changes);
+
+        gamma.Value = 2.5m;
+        main.ApplyCommand.Execute(null);
+        Assert.Contains("Gamma=2.500000", File.ReadAllText(game.Install.SettingsPath));
+    });
+
+    [Fact]
     public Task A_running_game_is_warned_about_before_saving() => Run(() =>
     {
         using var game = new TempGame();

@@ -39,11 +39,13 @@ public sealed class SettingsSession
 
     public string? Get(string key) => _settings.Get(key);
 
-    public int? GetInt(string key) =>
+    public double? GetNumber(string key) =>
         double.TryParse(Get(key), NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
         && double.IsFinite(value) && Math.Abs(value) < int.MaxValue
-            ? (int)Math.Round(value)
+            ? value
             : null;
+
+    public int? GetInt(string key) => GetNumber(key) is { } value ? (int)Math.Round(value) : null;
 
     /// <summary>Changes a key of GameUserSettings.ini. Keys this version of the game lacks are left out.</summary>
     public void Set(string key, string value) => Edit(key, (settings, _) => settings.Replace(key, value));

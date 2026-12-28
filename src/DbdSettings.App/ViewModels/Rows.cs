@@ -76,25 +76,29 @@ public sealed class LevelRow : RowViewModel
 
 /// <summary>A number with a slider for the usual range and a box that accepts the full one.</summary>
 public sealed class NumberRow(
-    SettingsSession session, string label, string key, int min, int max, int sliderMax, string unit, bool isDecimal = false)
+    SettingsSession session, string label, string key, int min, int max, int sliderMax, string unit,
+    bool isDecimal = false, int decimals = 0)
     : RowViewModel(session, label)
 {
     public int Min { get; } = min;
     public int Max { get; } = max;
     public int SliderMax { get; } = sliderMax;
     public string Unit { get; } = unit;
+    public decimal Step => new(1, 0, 0, false, (byte)decimals);
+    public string Format => decimals == 0 ? "0" : "0." + new string('0', decimals);
 
     public override bool IsAvailable => Session.Get(key) is not null;
 
     public decimal? Value
     {
-        get => Session.GetInt(key) is { } value ? Math.Clamp(value, Min, Max) : Min;
+        get => Session.GetNumber(key) is { } value ? Math.Clamp(Math.Round((decimal)value, decimals), Min, Max) : Min;
         set
         {
             if (value is not { } number || !IsAvailable || number == Value)
                 return;
-            var rounded = (int)Math.Round(number);
-            Session.Set(key, isDecimal ? SettingsSession.Decimal(rounded) : rounded.ToString(CultureInfo.InvariantCulture));
+            var rounded = Math.Round(number, decimals);
+            // Unreal writes its fractional settings with six digits after the point.
+            Session.Set(key, rounded.ToString(isDecimal ? "F6" : "F0", CultureInfo.InvariantCulture));
         }
     }
 
@@ -104,8 +108,9 @@ public sealed class NumberRow(
         set
         {
             // The slider reports back the clamped value of an out-of-range setting: that is not an edit.
-            if (Math.Round(value) != SliderValue)
-                Value = (decimal)Math.Round(value);
+            var rounded = Math.Round(value, decimals);
+            if (rounded != SliderValue)
+                Value = (decimal)rounded;
         }
     }
 }

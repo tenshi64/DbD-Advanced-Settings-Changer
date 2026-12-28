@@ -92,7 +92,7 @@
   "native": "Native",
   "active": "Actif",
   "preset_low_hint": "Tout au minimum, échelle de rendu 1 %. Pour les PC très modestes.",
-  "preset_balanced_hint": "Image nette en pleine résolution, ombres et feuillage au minimum.",
+  "preset_balanced_hint": "Image nette en pleine résolution, ombres, éclairage et feuillage au minimum.",
   "preset_epic_hint": "Tout au maximum, échelle de rendu 200 %. Exige une carte graphique puissante.",
   "nav_about": "À propos",
   "role_author": "Auteur original",

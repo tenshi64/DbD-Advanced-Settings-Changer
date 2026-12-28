@@ -92,7 +92,7 @@
   "native": "Natywna",
   "active": "Aktywny",
   "preset_low_hint": "Wszystko na minimum, skala renderowania 1%. Dla bardzo słabych PC.",
-  "preset_balanced_hint": "Wyraźny obraz w pełnej rozdzielczości, niskie cienie i roślinność.",
+  "preset_balanced_hint": "Wyraźny obraz w pełnej rozdzielczości, niskie cienie, oświetlenie i roślinność.",
   "preset_epic_hint": "Wszystko na maksimum, skala renderowania 200%. Wymaga mocnej karty.",
   "nav_about": "O programie",
   "role_author": "Autor oryginału",

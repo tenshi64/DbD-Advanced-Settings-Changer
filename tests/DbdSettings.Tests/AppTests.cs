@@ -102,10 +102,11 @@ public sealed class AppTests : IClassFixture<AppTests.Ui>
     public Task Fractional_settings_keep_their_digits() => Run(() =>
     {
         using var game = new TempGame();
-        File.AppendAllText(game.Install.SettingsPath, "\nGamma=3.200000\n");
+        File.AppendAllText(game.Install.SettingsPath, "\nGamma=3.200000\nSharpnessValue=0.850000\n");
         var main = (MainViewModel)Open(game.Root).DataContext!;
         var gamma = main.Pages.OfType<SettingsPage>().SelectMany(p => p.Rows).OfType<NumberRow>().Single(r => r.Label == "Gamma");
         Assert.Equal(3.2m, gamma.Value);
+        Assert.Equal(0.85m, main.Pages.OfType<SettingsPage>().SelectMany(p => p.Rows).OfType<NumberRow>().Single(r => r.Label == "FSR sharpness").Value);
         Assert.Empty(main.Changes);
 
         gamma.Value = 2.5m;

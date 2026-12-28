@@ -92,7 +92,7 @@
   "native": "Nativ",
   "active": "Aktiv",
   "preset_low_hint": "Alles auf Minimum, 1 % Renderskalierung. Für sehr schwache PCs.",
-  "preset_balanced_hint": "Klares Bild in voller Auflösung, Schatten und Laub niedrig.",
+  "preset_balanced_hint": "Klares Bild in voller Auflösung, Schatten, Beleuchtung und Laub niedrig.",
   "preset_epic_hint": "Alles auf Maximum, 200 % Renderskalierung. Braucht eine starke Grafikkarte.",
   "nav_about": "Info",
   "role_author": "Ursprünglicher Autor",

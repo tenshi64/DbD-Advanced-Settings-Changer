@@ -92,7 +92,7 @@
   "native": "Nativa",
   "active": "Activo",
   "preset_low_hint": "Todo al mínimo, escala de renderizado del 1 %. Para PC muy modestos.",
-  "preset_balanced_hint": "Imagen nítida a resolución completa, con sombras y follaje bajos.",
+  "preset_balanced_hint": "Imagen nítida a resolución completa, con sombras, iluminación y follaje bajos.",
   "preset_epic_hint": "Todo al máximo, escala de renderizado del 200 %. Requiere una gráfica potente.",
   "nav_about": "Acerca de",
   "role_author": "Autor original",

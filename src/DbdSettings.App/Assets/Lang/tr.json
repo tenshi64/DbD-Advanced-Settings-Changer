@@ -92,7 +92,7 @@
   "native": "Yerel",
   "active": "Etkin",
   "preset_low_hint": "Her şey en düşükte, %1 işleme ölçeği. Çok zayıf bilgisayarlar için.",
-  "preset_balanced_hint": "Tam çözünürlükte net görüntü, gölgeler ve yapraklar düşük.",
+  "preset_balanced_hint": "Tam çözünürlükte net görüntü, gölgeler, ışıklandırma ve yapraklar düşük.",
   "preset_epic_hint": "Her şey en yüksekte, %200 işleme ölçeği. Güçlü ekran kartı ister.",
   "nav_about": "Hakkında",
   "role_author": "Orijinal yazar",

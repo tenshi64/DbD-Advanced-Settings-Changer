@@ -92,7 +92,7 @@
   "native": "ネイティブ",
   "active": "使用中",
   "preset_low_hint": "すべて最低、描画スケール 1%。非常に低スペックなPC向け。",
-  "preset_balanced_hint": "フル解像度で見やすく、影と葉は低設定。",
+  "preset_balanced_hint": "フル解像度で見やすく、影、照明、葉は低設定。",
   "preset_epic_hint": "すべて最高、描画スケール 200%。高性能なGPUが必要です。",
   "nav_about": "情報",
   "role_author": "原作者",

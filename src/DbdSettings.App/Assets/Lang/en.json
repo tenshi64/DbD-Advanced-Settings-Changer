@@ -92,7 +92,7 @@
   "native": "Native",
   "active": "Active",
   "preset_low_hint": "Everything at minimum, 1% render scale. For very weak PCs.",
-  "preset_balanced_hint": "Clear view at full resolution, with shadows and foliage kept low.",
+  "preset_balanced_hint": "Clear view at full resolution, with shadows, lighting and foliage kept low.",
   "preset_epic_hint": "Everything at maximum, 200% render scale. Needs a strong graphics card.",
   "nav_about": "About",
   "role_author": "Original author",

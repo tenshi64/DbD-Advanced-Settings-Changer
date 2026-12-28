@@ -23,7 +23,7 @@ Dead by Daylight keeps its settings in `GameUserSettings.ini` and `Engine.ini`. 
 - **FPS cap:** any value from 5 to 999
 - **Audio, sensitivity and game options:** volume, mouse and controller sensitivity, stretched resolution, field of view, HUD and menu scale, gamma, language and more
 - **Backups:** dated copies you can restore, kept apart for each store version
-- **11 languages:** English, Deutsch, Español, Français, Italiano, Polski, Türkçe, O'zbekcha, Русский, 中文, 日本語
+- **11 languages:** English, Deutsch, Español, Français, Italiano, Polski, Türkçe, Özbekça, Русский, 中文, 日本語
 
 It works with the Steam, Epic Games Store and Microsoft Store versions.
 

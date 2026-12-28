@@ -92,7 +92,7 @@
   "native": "原生",
   "active": "使用中",
   "preset_low_hint": "全部最低，渲染比例 1%。适合配置很低的电脑。",
-  "preset_balanced_hint": "全分辨率清晰画面，阴影和树叶保持低。",
+  "preset_balanced_hint": "全分辨率清晰画面，阴影、光照和树叶保持低。",
   "preset_epic_hint": "全部最高，渲染比例 200%。需要强大的显卡。",
   "nav_about": "关于",
   "role_author": "原作者",

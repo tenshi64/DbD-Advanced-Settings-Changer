@@ -227,7 +227,7 @@ public sealed partial class MainViewModel : ObservableObject
             Level("shading", "sg.ShadingQuality"),
             Level("animations", "sg.AnimationQuality"),
             Toggle("fsr", "EnableFSR"),
-            new NumberRow(s, T["fsr_sharpness"], "SharpnessValue", 0, 100, 10, "", isDecimal: true),
+            new NumberRow(s, T["fsr_sharpness"], "SharpnessValue", 0, 100, 10, "", isDecimal: true, decimals: 2),
             new NumberRow(s, T["xess_mode"], "XeSSMode", 0, 10, 6, ""),
         ]),
         new PresetsPage(s, T),

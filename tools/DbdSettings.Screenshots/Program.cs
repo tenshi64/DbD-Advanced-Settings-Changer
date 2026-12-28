@@ -99,6 +99,9 @@ internal static class Sample
         sg.FoliageQuality=0
         sg.ShadingQuality=5
         sg.AnimationQuality=3
+        sg.GlobalIlluminationQuality=1
+        sg.ReflectionQuality=2
+        sg.LandscapeQuality=3
 
         [/Script/DeadByDaylight.DBDGameUserSettings]
         ScreenRenderSize=100
@@ -124,6 +127,13 @@ internal static class Sample
         SurvivorMouseSensitivity=50
         SurvivorControllerSensitivity=70
         FieldOfView=87
+        EnableFSR=True
+        SharpnessValue=3.000000
+        XeSSMode=0
+        HudScaleFactor=100
+        MenuScaleFactor=100
+        SkillCheckScaleFactor=100
+        Gamma=2.200000
         Language=en
         TerrorRadiusVisualFeedback=True
         SurvivorToggleInteractions=False

@@ -24,7 +24,7 @@
           <TextBlock Classes="heading" Text="tenshi" />
           <TextBlock Classes="muted" Text="{Binding T[role_author]}" />
         </StackPanel>
-        <Button Grid.Column="1" Classes="action" Content="@elefelen" Command="{Binding OpenAuthorCommand}" />
+        <Button Grid.Column="1" Classes="action" Content="@tenshi64" Command="{Binding OpenAuthorCommand}" />
       </Grid>
     </Border>
     <Border Classes="card">

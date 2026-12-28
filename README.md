@@ -76,7 +76,7 @@ dotnet test
 
 ## Authors
 
-- **tenshi** ([@elefelen](https://github.com/elefelen)): original author
+- **tenshi** ([@tenshi64](https://github.com/tenshi64)): original author
 - **hexjasur** ([@hexjasur](https://github.com/hexjasur)): UI redesign and project refactor
 
 Questions and ideas are welcome on [Discord](https://discord.com/invite/EY9uaqTS7Z) or in [Issues](../../issues).

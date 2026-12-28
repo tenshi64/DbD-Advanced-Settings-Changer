@@ -91,7 +91,7 @@ public sealed partial class AboutPage(AppHost host, Localizer texts) : PageViewM
     private void OpenDiscord() => host.OpenUrl("https://discord.com/invite/EY9uaqTS7Z");
 
     [RelayCommand]
-    private void OpenAuthor() => host.OpenUrl("https://github.com/elefelen");
+    private void OpenAuthor() => host.OpenUrl("https://github.com/tenshi64");
 
     [RelayCommand]
     private void OpenRedesigner() => host.OpenUrl("https://github.com/hexjasur");

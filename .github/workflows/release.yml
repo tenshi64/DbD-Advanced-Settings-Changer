@@ -45,14 +45,9 @@ jobs:
             echo "new=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Build the exe
+      - name: Build the installer and the portable zip
         if: steps.version.outputs.new == 'true'
-        run: |
-          dotnet publish src/DbdSettings.App -p:PublishProfile=win-x64 -o artifacts \
-            -p:RepositoryUrl="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          cd artifacts
-          mv "DbD Settings Changer.exe" DbD-Settings-Changer.exe
-          sha256sum DbD-Settings-Changer.exe > DbD-Settings-Changer.exe.sha256
+        run: ./tools/package.sh -p:RepositoryUrl="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
 
       - name: Publish the release
         if: steps.version.outputs.new == 'true'
@@ -61,4 +56,4 @@ jobs:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes \
-            artifacts/DbD-Settings-Changer.exe artifacts/DbD-Settings-Changer.exe.sha256
+            artifacts/release/DbD-Settings-Changer-Setup.exe artifacts/release/DbD-Settings-Changer-Portable.zip

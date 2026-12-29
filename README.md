@@ -12,6 +12,8 @@ An advanced settings editor for Dead by Daylight on Windows.
 
 <img src="screenshots/graphics.png" width="900" alt="Graphics page">
 
+<a href="../../stargazers"><img src="docs/brand/star.gif" width="900" alt="Like the app? Star the repo!"></a>
+
 </div>
 
 ## What it does
